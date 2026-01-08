@@ -96,7 +96,7 @@ class GradleProjectTaskRunner : ProjectTaskRunner() {
             continue
           }
 
-          val isHotswap = context.getUserData(HotSwapUIImpl.HOT_SWAP_CALLBACK_KEY) != null;
+          val isHotswapActive = context.getUserData(HotSwapUIImpl.HOT_SWAP_CALLBACK_KEY) != null;
           if (hotswapDetectionInitScript != null) {
             settings.addInitScripts(rootProjectPath, hotswapDetectionInitScript)
           }
@@ -111,7 +111,7 @@ class GradleProjectTaskRunner : ProjectTaskRunner() {
                   it.externalSystemIdString = SYSTEM_ID.id
                   it.externalProjectPath = rootProjectPath
                   it.taskNames = tasksToExecute
-                  if (isHotswap) {
+                  if (isHotswapActive) {
                     it.scriptParameters = GradleConstants.NO_BUILD_CACHE_CMD_OPTION
                   }
                 })
