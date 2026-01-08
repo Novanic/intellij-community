@@ -111,7 +111,7 @@ class GradleProjectTaskRunner : ProjectTaskRunner() {
                   it.externalSystemIdString = SYSTEM_ID.id
                   it.externalProjectPath = rootProjectPath
                   it.taskNames = tasksToExecute
-                  if(isHotswap && tasksToExecute.contains(":classes")) {
+                  if(isHotswap) {
                     it.scriptParameters = GradleConstants.NO_BUILD_CACHE_CMD_OPTION
                   }
                 })
